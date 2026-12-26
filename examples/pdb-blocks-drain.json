@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "name": "worker-a",
+      "ready": true,
+      "labels": {"kubernetes.io/hostname": "worker-a"},
+      "allocatable": {"milliCPU": 4000, "memoryBytes": 8589934592, "ephemeralBytes": 21474836480}
+    },
+    {
+      "name": "worker-b",
+      "ready": true,
+      "labels": {"kubernetes.io/hostname": "worker-b"},
+      "allocatable": {"milliCPU": 4000, "memoryBytes": 8589934592, "ephemeralBytes": 21474836480}
+    }
+  ],
+  "pods": [
+    {
+      "namespace": "shop",
+      "name": "checkout-0",
+      "node": "worker-a",
+      "labels": {"app": "checkout"},
+      "phase": "Running",
+      "ready": true,
+      "ownerKind": "ReplicaSet",
+      "ownerName": "checkout-7d9f",
+      "requests": {"milliCPU": 100, "memoryBytes": 134217728, "ephemeralBytes": 0}
+    },
+    {
+      "namespace": "shop",
+      "name": "checkout-1",
+      "node": "worker-b",
+      "labels": {"app": "checkout"},
+      "phase": "Running",
+      "ready": true,
+      "ownerKind": "ReplicaSet",
+      "ownerName": "checkout-7d9f",
+      "requests": {"milliCPU": 100, "memoryBytes": 134217728, "ephemeralBytes": 0}
+    }
+  ],
+  "pdbs": [
+    {
+      "namespace": "shop",
+      "name": "checkout",
+      "selector": {"matchLabels": {"app": "checkout"}},
+      "minAvailable": "2"
+    }
+  ],
+  "controllers": [
+    {
+      "kind": "ReplicaSet",
+      "namespace": "shop",
+      "name": "checkout-7d9f",
+      "replicas": 2,
+      "ownerKind": "Deployment",
+      "ownerName": "checkout"
+    },
+    {
+      "kind": "Deployment",
+      "namespace": "shop",
+      "name": "checkout",
+      "replicas": 2
+    }
+  ]
+}

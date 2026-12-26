@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "name": "worker-a",
+      "ready": true,
+      "labels": {"kubernetes.io/hostname": "worker-a"},
+      "allocatable": {"milliCPU": 4000, "memoryBytes": 8589934592, "ephemeralBytes": 21474836480}
+    },
+    {
+      "name": "worker-b",
+      "ready": true,
+      "labels": {"kubernetes.io/hostname": "worker-b"},
+      "allocatable": {"milliCPU": 4000, "memoryBytes": 8589934592, "ephemeralBytes": 21474836480}
+    }
+  ],
+  "pods": [
+    {
+      "namespace": "data",
+      "name": "postgres-0",
+      "node": "worker-a",
+      "labels": {"app": "postgres"},
+      "phase": "Running",
+      "ready": true,
+      "ownerKind": "StatefulSet",
+      "ownerName": "postgres",
+      "requests": {"milliCPU": 250, "memoryBytes": 268435456, "ephemeralBytes": 0},
+      "volumes": [{"name": "data", "claimName": "data-postgres-0"}]
+    }
+  ],
+  "pvcs": [
+    {"namespace": "data", "name": "data-postgres-0", "volumeName": "pv-postgres-0", "phase": "Bound"}
+  ],
+  "pvs": [
+    {
+      "name": "pv-postgres-0",
+      "nodeAffinity": [
+        {
+          "matchExpressions": [
+            {"key": "kubernetes.io/hostname", "operator": "In", "values": ["worker-a"]}
+          ]
+        }
+      ]
+    }
+  ],
+  "controllers": [
+    {"kind": "StatefulSet", "namespace": "data", "name": "postgres", "replicas": 1}
+  ]
+}

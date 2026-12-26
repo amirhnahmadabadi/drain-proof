@@ -1,0 +1,13 @@
+/bin/
+/dist/
+/drain-proof
+*.exe
+*.test
+*.out
+.DS_Store
+coverage.txt
+.idea/
+.vscode/
+kubeconfig
+*.kubeconfig
+.env
